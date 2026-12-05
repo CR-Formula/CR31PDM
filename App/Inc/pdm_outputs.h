@@ -55,6 +55,9 @@ void PDM_Outputs_Init(void);
 // true if min<=value<=max. false for a NULL range or a NaN value
 bool PDM_Range_Contains(const pdm_range_t *range, float value);
 
+// true if limits are enabled
+bool PDM_Enabled(const pdm_output_limits_t *limits);
+
 // Copy one output's limits / latest measurement into *out.
 // Return false if output >= PDM_NUM_OUTPUTS or out is NULL.
 bool PDM_Outputs_GetLimits(uint8_t output, pdm_output_limits_t *out);

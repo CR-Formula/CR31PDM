@@ -97,6 +97,11 @@ bool PDM_Range_Contains(const pdm_range_t *range, float value)
         && (value <= range->max);
 }
 
+bool PDM_Enabled(const pdm_output_limits_t *limits)
+{
+    return (limits != NULL) && limits->enabled;
+}
+
 bool PDM_Outputs_GetLimits(uint8_t output, pdm_output_limits_t *out)
 {
     if (!output_index_is_valid(output) || (out == NULL))
