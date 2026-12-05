@@ -1,6 +1,7 @@
 #ifndef PDM_OUTPUTS_H
 #define PDM_OUTPUTS_H
 
+#include <float.h>
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -12,6 +13,16 @@ extern "C" {
 // Index 0 = HSide_IN_1 ... index 7 = HSide_IN_8 (matches the CAN error frame).
 // A #define (not a const variable) because C needs a constant expression for array sizes.
 #define PDM_NUM_OUTPUTS 8U
+
+/* "No limit" convention: the widest finite float range. */
+#define PDM_RANGE_UNLIMITED { .min = -FLT_MAX, .max = FLT_MAX }
+
+#define PDM_DISABLED_LIMITS { \
+	.voltage = PDM_RANGE_UNLIMITED, \
+	.current = PDM_RANGE_UNLIMITED, \
+	.power   = PDM_RANGE_UNLIMITED, \
+	.enabled = false, \
+}
 
 // The 32-bit float static_assert lives in pdm_outputs.c.
 
@@ -26,6 +37,7 @@ typedef struct PdmLimits
 	pdm_range_t voltage; // V
 	pdm_range_t current; // A
 	pdm_range_t power;   // W
+	bool enabled;        // True when we want to send power.
 } pdm_output_limits_t;
 
 typedef struct PdmMeasurement

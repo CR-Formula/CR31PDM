@@ -15,15 +15,11 @@
 #include "pdm_outputs.h"
 #include "main.h"   /* Error_Handler(), HAL_GetTick() */
 
-#include <float.h>
 #include <math.h>
 #include <stddef.h>
 
 /* The task requires 32-bit floats; fail the build if that ever stops being true. */
 _Static_assert(sizeof(float) == 4U, "PDM requires float to be 32-bit");
-
-/* "No limit" convention: the widest finite float range. */
-#define PDM_RANGE_UNLIMITED { .min = -FLT_MAX, .max = FLT_MAX }
 
 /*
  * Default limits for every output, stored in flash.
@@ -31,46 +27,14 @@ _Static_assert(sizeof(float) == 4U, "PDM requires float to be 32-bit");
  *       output.
  */
 static const pdm_output_limits_t default_limits[PDM_NUM_OUTPUTS] = {
-    [0] = { /* HSide_IN_1 */
-        .voltage = PDM_RANGE_UNLIMITED,  // V
-        .current = PDM_RANGE_UNLIMITED,  // A
-        .power   = PDM_RANGE_UNLIMITED,  // W
-    },
-    [1] = { /* HSide_IN_2 */
-        .voltage = PDM_RANGE_UNLIMITED,  // V
-        .current = PDM_RANGE_UNLIMITED,  // A
-        .power   = PDM_RANGE_UNLIMITED,  // W
-    },
-    [2] = { /* HSide_IN_3 */
-        .voltage = PDM_RANGE_UNLIMITED,  // V
-        .current = PDM_RANGE_UNLIMITED,  // A
-        .power   = PDM_RANGE_UNLIMITED,  // W
-    },
-    [3] = { /* HSide_IN_4 */
-        .voltage = PDM_RANGE_UNLIMITED,  // V
-        .current = PDM_RANGE_UNLIMITED,  // A
-        .power   = PDM_RANGE_UNLIMITED,  // W
-    },
-    [4] = { /* HSide_IN_5 */
-        .voltage = PDM_RANGE_UNLIMITED,  // V
-        .current = PDM_RANGE_UNLIMITED,  // A
-        .power   = PDM_RANGE_UNLIMITED,  // W
-    },
-    [5] = { /* HSide_IN_6 */
-        .voltage = PDM_RANGE_UNLIMITED,  // V
-        .current = PDM_RANGE_UNLIMITED,  // A
-        .power   = PDM_RANGE_UNLIMITED,  // W
-    },
-    [6] = { /* HSide_IN_7 */
-        .voltage = PDM_RANGE_UNLIMITED,  // V
-        .current = PDM_RANGE_UNLIMITED,  // A
-        .power   = PDM_RANGE_UNLIMITED,  // W
-    },
-    [7] = { /* HSide_IN_8 */
-        .voltage = PDM_RANGE_UNLIMITED,  // V
-        .current = PDM_RANGE_UNLIMITED,  // A
-        .power   = PDM_RANGE_UNLIMITED,  // W
-    },
+    [0] = PDM_DISABLED_LIMITS, /* HSide_IN_1 */
+    [1] = PDM_DISABLED_LIMITS, /* HSide_IN_2 */
+    [2] = PDM_DISABLED_LIMITS, /* HSide_IN_3 */
+    [3] = PDM_DISABLED_LIMITS, /* HSide_IN_4 */
+    [4] = PDM_DISABLED_LIMITS, /* HSide_IN_5 */
+    [5] = PDM_DISABLED_LIMITS, /* HSide_IN_6 */
+    [6] = PDM_DISABLED_LIMITS, /* HSide_IN_7 */
+    [7] = PDM_DISABLED_LIMITS, /* HSide_IN_8 */
 };
 
 /* Working copy of the limits (RAM), so they can be changed at runtime later. */
