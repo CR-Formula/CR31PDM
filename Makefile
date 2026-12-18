@@ -37,6 +37,8 @@ BUILD_DIR = build
 # C sources
 C_SOURCES =  \
 App/Src/pdm_outputs.c \
+App/Src/ina238.c \
+App/Src/pdm_sensors.c \
 Core/Src/main.c \
 Core/Src/gpio.c \
 Core/Src/can.c \
