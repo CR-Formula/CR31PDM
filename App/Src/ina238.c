@@ -33,15 +33,15 @@
 /* ADC_CONFIG fields */
 #define ADC_MODE_CONT_SHUNT_BUS 0xBU /* bits 15-12: continuous shunt + bus voltage */
 #define ADC_CT_1052US           0x5U /* conversion time code for VBUSCT, VSHCT, VTCT */
-#define ADC_AVG_16              0x2U /* bits 2-0: average 16 samples */
+#define ADC_AVG_4               0x1U /* bits 2-0: average 4 samples */
 
-/* = 0xBB6A. A new result every 2 x 1052 us x 16 = 33.7 ms (INA238_UPDATE_PERIOD_MS).
+/* = 0xBB69. A new result every 2 x 1052 us x 4 = 8.4 ms (INA238_UPDATE_PERIOD_MS).
  * Temperature is not converted in this mode; VTCT is left at its default. */
 #define ADC_CONFIG_VALUE ((ADC_MODE_CONT_SHUNT_BUS << 12) \
                         | (ADC_CT_1052US << 9)            \
                         | (ADC_CT_1052US << 6)            \
                         | (ADC_CT_1052US << 3)            \
-                        | ADC_AVG_16)
+                        | ADC_AVG_4)
 
 /* SHUNT_CAL = 819.2e6 x CURRENT_LSB x R_SHUNT (datasheet equation 1, ADCRANGE 0),
  * rounded: 2457.6 -> 2458 for this board. */

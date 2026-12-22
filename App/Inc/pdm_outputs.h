@@ -45,7 +45,7 @@ typedef struct PdmMeasurement
 	float voltage;           // V
 	float current;           // A
 	float power;             // W
-	bool valid;              // false until the first reading after PDM_Outputs_Init()
+	bool valid;              // false until the first reading, and after PDM_Outputs_InvalidateMeasurement()
 	uint32_t last_update_ms; // HAL_GetTick() when the reading was stored
 } pdm_output_measurement_t;
 
@@ -66,6 +66,12 @@ bool PDM_Outputs_GetMeasurement(uint8_t output, pdm_output_measurement_t *out);
 // Store a new reading and mark it valid.
 // Return false (and store nothing) if output is out of range or any value is NaN/infinite.
 bool PDM_Outputs_SetMeasurement(uint8_t output, float voltage, float current, float power);
+
+// Mark an output's reading as no longer valid, e.g. when its sensor stops responding.
+// The last values and last_update_ms are kept for debugging. The next successful
+// PDM_Outputs_SetMeasurement() makes the reading valid again.
+// Return false if output is out of range.
+bool PDM_Outputs_InvalidateMeasurement(uint8_t output);
 
 #ifdef __cplusplus
 }

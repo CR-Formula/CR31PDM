@@ -24,6 +24,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "pdm_outputs.h"
+#include "pdm_sensors.h"
 
 /* USER CODE END Includes */
 
@@ -91,6 +93,8 @@ int main(void)
   MX_CAN1_Init();
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
+  PDM_Outputs_Init();
+  PDM_Sensors_Init(); /* needs I2C1 and PDM_Outputs_Init() */
 
   /* USER CODE END 2 */
 
@@ -101,6 +105,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    PDM_Sensors_Update(); /* reads all sensors every PDM_SENSORS_PERIOD_MS */
   }
   /* USER CODE END 3 */
 }

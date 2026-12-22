@@ -144,3 +144,14 @@ bool PDM_Outputs_SetMeasurement(uint8_t output, float voltage, float current, fl
     measurements[output].last_update_ms = HAL_GetTick();
     return true;
 }
+
+bool PDM_Outputs_InvalidateMeasurement(uint8_t output)
+{
+    if (!output_index_is_valid(output))
+    {
+        return false;
+    }
+
+    measurements[output].valid = false;
+    return true;
+}

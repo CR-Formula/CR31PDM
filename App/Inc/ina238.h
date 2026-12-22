@@ -45,10 +45,10 @@ typedef enum Ina238AddrPin
 #define INA238_I2C_TIMEOUT_MS 2U
 
 // Time between new averaged results with the settings INA238_Init() writes
-// (2 conversions x 1052 us x 16 samples = 33.7 ms). Update it if ADC_CONFIG in
+// (2 conversions x 1052 us x 4 samples = 8.4 ms). Update it if ADC_CONFIG in
 // ina238.c changes. Until the first result is ready after INA238_Init(), the
 // result registers still hold old values (zero after power-up).
-#define INA238_UPDATE_PERIOD_MS 34U
+#define INA238_UPDATE_PERIOD_MS 9U
 
 typedef struct Ina238
 {
@@ -73,7 +73,7 @@ typedef struct Ina238Reading
 } ina238_reading_t;
 
 // Check that the chip is an INA238, then configure it: continuous shunt and bus
-// conversions, 16-sample averaging, and SHUNT_CAL for this board. Every write is
+// conversions, 4-sample averaging, and SHUNT_CAL for this board. Every write is
 // read back. Safe to call again to retry or to reconfigure after a reset.
 ina238_status_t INA238_Init(const ina238_t *dev);
 
